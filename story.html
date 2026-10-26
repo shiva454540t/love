@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our love story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fff7fb;
+        --ink: #4a1d3a;
+        --soft: #7d4f6d;
+        --card: #ffffff;
+        --pink: #ff5d9e;
+        --rose: #ffd6e8;
+        --peach: #ffd7b5;
+        --mint: #b8f9df;
+        --line: #ffc2d9;
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #2a1030;
+        --ink: #ffe8f4;
+        --soft: #eebad3;
+        --card: #3b1b48;
+        --line: #7a3a78;
+        --rose: rgba(255, 129, 182, 0.18);
+        --peach: #7a3f55;
+        --mint: rgba(142, 232, 203, 0.18);
+      }
+
+      * { box-sizing: border-box; }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Fredoka", "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top, rgba(255, 171, 207, 0.18), transparent 32%), var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 22px;
+        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      .theme,
+      .home-link {
+        border: 3px solid var(--line);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--ink);
+        padding: 8px 16px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 0 var(--line);
+      }
+
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 22px 18px 80px;
+      }
+
+      section {
+        margin-top: 54px;
+      }
+
+      h1, h2, h3, p {
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 7vw, 4.2rem);
+        line-height: 1.08;
+        margin-bottom: 12px;
+      }
+
+      h2 {
+        font-size: clamp(1.6rem, 5vw, 2.3rem);
+        margin-bottom: 10px;
+      }
+
+      p {
+        color: var(--soft);
+        font-size: 1.08rem;
+      }
+
+      .hero {
+        text-align: center;
+        padding-top: 12px;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        font-size: 4rem;
+        animation: bounce 2s ease-in-out infinite;
+      }
+
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+
+      .story-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .story-card {
+        background: var(--card);
+        border: 3px solid var(--line);
+        border-radius: 26px;
+        padding: 24px 20px;
+        box-shadow: 0 8px 0 var(--line);
+      }
+
+      .story-card.alt {
+        background: linear-gradient(180deg, var(--rose), transparent 90%);
+      }
+
+      .moment {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .emoji {
+        font-size: 2.7rem;
+        text-align: center;
+      }
+
+      .quote {
+        font-size: clamp(1.2rem, 3vw, 1.55rem);
+        color: var(--ink);
+      }
+
+      .timeline {
+        display: grid;
+        gap: 20px;
+      }
+
+      .timeline-item {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .dot {
+        width: 18px;
+        height: 18px;
+        margin-top: 8px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--pink), #ff9ec3);
+        box-shadow: 0 0 0 5px rgba(255, 93, 158, 0.15);
+        flex-shrink: 0;
+      }
+
+      .timeline-content {
+        background: var(--card);
+        border: 3px solid var(--line);
+        border-radius: 22px;
+        padding: 18px 18px 14px;
+        flex: 1;
+      }
+
+      .tiny {
+        display: inline-block;
+        margin-bottom: 8px;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--soft);
+      }
+
+      .final {
+        text-align: center;
+        background: linear-gradient(180deg, var(--mint), transparent 90%);
+        border: 3px solid var(--line);
+        border-radius: 30px;
+        padding: 26px 18px 22px;
+        box-shadow: 0 8px 0 var(--line);
+      }
+
+      .final-emoji {
+        font-size: 4rem;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .love-btn {
+        display: inline-block;
+        margin-top: 24px;
+        border: none;
+        border-radius: 999px;
+        background: var(--pink);
+        color: white;
+        padding: 16px 28px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        box-shadow: 0 6px 0 #be2d61;
+        cursor: pointer;
+      }
+
+      @media (max-width: 520px) {
+        .moment {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .topbar {
+          padding-inline: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <a class="home-link" href="love.html">← Back</a>
+      <button class="theme" id="theme" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="hero-badge">💌</div>
+        <h1>Our little love story</h1>
+        <p>A tiny chapter of all the reasons I am so lucky to know you.</p>
+      </section>
+
+      <section class="story-grid">
+        <article class="story-card">
+          <div class="moment">
+            <div class="emoji">🌞</div>
+            <div>
+              <div class="tiny">The beginning</div>
+              <div class="quote">"You were the kind of person who made ordinary days feel a little brighter."</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="story-card alt">
+          <div class="moment">
+            <div class="emoji">🫶</div>
+            <div>
+              <div class="tiny">The favorite part</div>
+              <div class="quote">"I think I fell for the little things — your smile, your calm, the way you make the world feel softer."</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <h2>Some of my favorite moments</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <div class="tiny">01 — The hello</div>
+              <p>That first conversation felt easy, warm, and somehow like I had been waiting for it for a long time.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <div class="tiny">02 — The laughter</div>
+              <p>Every laugh with you turned into a memory I wanted to keep. Even the smallest jokes felt special.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <div class="tiny">03 — The comfort</div>
+              <p>You are the kind of person who makes hard days easier just by being there. That is rare, and beautiful.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <div class="tiny">04 — The future</div>
+              <p>And somehow, even the future feels gentler when I imagine it with you in it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="final">
+        <span class="final-emoji">💖</span>
+        <h2>My favorite thing?</h2>
+        <p>It is this: knowing you, loving you, and getting to be exactly where I am — beside you.</p>
+        <button class="love-btn" type="button" id="loveBtn">I love you, always 💕</button>
+      </section>
+    </main>
+
+    <script>
+      const themeButton = document.getElementById("theme");
+      const loveButton = document.getElementById("loveBtn");
+      const root = document.documentElement;
+
+      function setTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        themeButton.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("love_theme_story", theme);
+      }
+
+      const savedTheme = localStorage.getItem("love_theme_story");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+      themeButton.addEventListener("click", () => {
+        const current = root.getAttribute("data-theme");
+        setTheme(current === "dark" ? "light" : "dark");
+      });
+
+      loveButton.addEventListener("click", () => {
+        loveButton.textContent = "Always and forever 💞";
+        loveButton.style.transform = "scale(1.05)";
+      });
+    </script>
+  </body>
+</html>
